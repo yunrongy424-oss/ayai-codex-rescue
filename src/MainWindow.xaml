@@ -1,0 +1,198 @@
+<Window x:Class="AYai.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="AYai Codex 急救箱"
+ Width="1008" Height="792" MinWidth="884" MinHeight="580" WindowStartupLocation="CenterScreen"
+ Background="#F5F7FA" Foreground="#172D40" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" SnapsToDevicePixels="True">
+ <Window.Resources>
+  <Style TargetType="Button" x:Key="Plain">
+   <Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#344B60"/>
+   <Setter Property="Padding" Value="13,8"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Back" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Back" Property="Background" Value="#E9F1F3"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Back" Property="Background" Value="#DCE8EC"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Back" Property="Opacity" Value="0.43"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Back" Property="BorderBrush" Value="#008979"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="BorderBrush" Value="Transparent"/>
+  </Style>
+  <Style TargetType="Button" x:Key="Fill" BasedOn="{StaticResource Plain}">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="14"/><Setter Property="Foreground" Value="White"/>
+   <Setter Property="Padding" Value="23,11"/><Setter Property="Background" Value="#007C70"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Back" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Back" Property="Background" Value="#006B61"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Back" Property="Background" Value="#00564E"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Back" Property="Opacity" Value=".55"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="Ghost" BasedOn="{StaticResource Plain}">
+   <Setter Property="BorderBrush" Value="#D9E2E8"/><Setter Property="Background" Value="White"/>
+  </Style>
+  <Style TargetType="Border" x:Key="Sheet">
+   <Setter Property="Background" Value="White"/><Setter Property="BorderBrush" Value="#E0E7ED"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="14"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="H2">
+   <Setter Property="FontSize" Value="16"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Foreground" Value="#182E42"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Icon">
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="15"/>
+   <Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Margin" Value="0,0,7,0"/>
+  </Style>
+  <DrawingBrush x:Key="Dots" TileMode="Tile" Viewport="0,0,15,15" ViewportUnits="Absolute" Viewbox="0,0,15,15" ViewboxUnits="Absolute">
+   <DrawingBrush.Drawing><GeometryDrawing Brush="#3074A99B"><GeometryDrawing.Geometry>
+    <EllipseGeometry Center="2,2" RadiusX="0.9" RadiusY="0.9"/>
+   </GeometryDrawing.Geometry></GeometryDrawing></DrawingBrush.Drawing>
+  </DrawingBrush>
+ </Window.Resources>
+ <Grid>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Background="White" BorderBrush="#E4EAF0" BorderThickness="0,0,0,1" Padding="25,13,22,13">
+   <DockPanel LastChildFill="False">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Background="#087E73" Width="36" Height="36" CornerRadius="10" Margin="0,0,11,0">
+      <Viewbox Width="26" Height="26"><Canvas Width="28" Height="28">
+       <Path Stroke="#FFFFFF" StrokeThickness="2.4" StrokeLineJoin="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round" Data="M3,14 L8,14 11,6 16,22 19,14 25,14"/>
+      </Canvas></Viewbox>
+     </Border>
+     <TextBlock VerticalAlignment="Center" FontSize="19" FontWeight="Bold" Text="AYai Codex 急救箱"/>
+     <Border VerticalAlignment="Center" Margin="10,1,0,0" CornerRadius="5" Background="#EFF3F6" Padding="7,3">
+      <TextBlock Text="v0.2.0" Foreground="#526977" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="11"/>
+     </Border>
+    </StackPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+         <CheckBox x:Name="WithAccount" Content="检查登录和模型" VerticalAlignment="Center" Margin="0,0,14,0" Foreground="#385F61" IsChecked="True" ToolTip="仅通过官方应用内置服务查询，不读取聊天，不发消息。"/>
+     <Button x:Name="ExportBtn" Style="{StaticResource Plain}" Click="ExportClick" ToolTip="先检测，再导出不含账号信息的文本报告"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE896;"/><TextBlock Text="导出报告"/></StackPanel></Button>
+     <Button Style="{StaticResource Plain}" Click="HelpClick" ToolTip="使用说明与隐私" AutomationProperties.Name="帮助"><TextBlock Style="{StaticResource Icon}" Margin="0" FontSize="17" Text="&#xE897;"/></Button>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid Margin="24,14,24,5" MaxWidth="1120" VerticalAlignment="Top">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border CornerRadius="16" BorderThickness="1" BorderBrush="#CDE5E2" Height="143" ClipToBounds="True">
+     <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.65">
+      <GradientStop Color="#E4F6F2" Offset="0"/><GradientStop Color="#EAF7F7" Offset="0.55"/><GradientStop Color="#DDF0F4" Offset="1"/>
+     </LinearGradientBrush></Border.Background>
+     <Grid>
+      <Rectangle Fill="{StaticResource Dots}" RadiusX="16" RadiusY="16" Width="360" HorizontalAlignment="Right" Opacity=".74"/>
+      <Viewbox Height="138" HorizontalAlignment="Right" Margin="0,0,14,0" IsHitTestVisible="False">
+       <Canvas Width="342" Height="174">
+        <Ellipse Canvas.Left="102" Canvas.Top="6" Width="162" Height="162" Stroke="#887DCBBF" StrokeThickness="1" StrokeDashArray="3,6"/>
+        <Ellipse Canvas.Left="120" Canvas.Top="24" Width="126" Height="126" Fill="#66BEE8E0"/>
+        <Path Stroke="#56B9AA" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Data="M15 100 H54 L63 91 71 111 85 62 96 101 H137 M232 99 H260 L269 81 279 110 288 99 H329"/>
+        <Ellipse Canvas.Left="13" Canvas.Top="97" Width="6" Height="6" Fill="#54B6AB"/>
+        <Ellipse Canvas.Left="326" Canvas.Top="96" Width="7" Height="7" Fill="#54B6AB"/>
+        <Ellipse Canvas.Left="118" Canvas.Top="132" Width="139" Height="15" Fill="#2981AAA4"/>
+        <Path Data="M163 55 V44 Q163 37 170 37 H197 Q204 37 204 44 V55" Stroke="#207B76" StrokeThickness="8" StrokeLineJoin="Round"/>
+        <Rectangle Canvas.Left="128" Canvas.Top="53" Width="116" Height="83" RadiusX="15" RadiusY="15" Fill="#20877D"/>
+        <Rectangle Canvas.Left="122" Canvas.Top="50" Width="116" Height="83" RadiusX="15" RadiusY="15" Stroke="#72BEB6" StrokeThickness="1.4">
+         <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.8,1"><GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#E3F8F4" Offset="1"/></LinearGradientBrush></Rectangle.Fill>
+        </Rectangle>
+        <Path Data="M122 85 H238" Stroke="#ACD8D3" StrokeThickness="1.4"/>
+        <Rectangle Canvas.Left="136" Canvas.Top="78" RadiusX="3" RadiusY="3" Width="9" Height="14" Fill="#55B8A8"/>
+        <Rectangle Canvas.Left="215" Canvas.Top="78" RadiusX="3" RadiusY="3" Width="9" Height="14" Fill="#55B8A8"/>
+        <Ellipse Canvas.Left="156" Canvas.Top="69" Width="48" Height="48" Fill="#008878"/>
+        <Path Data="M180,81 V105 M168,93 H192" Stroke="White" StrokeThickness="7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        <Path Stroke="#099686" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M89,37 V49 M83,43 H95 M274,43 V57 M267,50 H281"/>
+        <Ellipse Canvas.Left="260" Canvas.Top="126" Width="8" Height="8" Fill="#F9B267"/>
+        <Ellipse Canvas.Left="109" Canvas.Top="117" Width="6" Height="6" Fill="#63C6B6"/>
+       </Canvas>
+      </Viewbox>
+      <Grid Margin="26,0,290,0" VerticalAlignment="Center">
+       <StackPanel>
+        <TextBlock x:Name="Headline" Text="检查 Codex 连接与配置" FontSize="25" FontWeight="Bold" Foreground="#123B3D"/>
+        <TextBlock x:Name="Subline" Margin="0,4,0,10" FontSize="13" Foreground="#466365" Text="自动匹配代理端口、检查应用文件和 VPN，确认后才会修改。" TextWrapping="Wrap"/>
+        <StackPanel Orientation="Horizontal">
+         <Button x:Name="MainBtn" Style="{StaticResource Fill}" Click="MainClick" MinWidth="153" Height="42" ToolTip="先做只读检查，列出建议。只有确认应用后才写入。">
+          <StackPanel Orientation="Horizontal"><TextBlock x:Name="MainGlyph" Text="&#xE90F;" Style="{StaticResource Icon}" Margin="0,0,9,0"/><TextBlock x:Name="MainLabel" Text="一键智能修复"/></StackPanel>
+         </Button>
+         <Button x:Name="AgainBtn" Style="{StaticResource Ghost}" Click="AgainClick" Margin="10,0,0,0" ToolTip="只读检查应用、登录、现有出口与本机代理候选，不做修复">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE721;"/><TextBlock Text="深度检测"/></StackPanel>
+         </Button>
+         <Button x:Name="RestoreBtn" Style="{StaticResource Ghost}" Click="RestoreClick" Margin="10,0,0,0" ToolTip="查看加密还原点，只撤销本工具执行的修改">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE81C;"/><TextBlock Text="恢复原始设置"/></StackPanel>
+         </Button>
+        </StackPanel>
+       </StackPanel>
+       <ProgressBar x:Name="Progress" Height="3" BorderThickness="0" Foreground="#008678" Background="#C7E5DF" IsIndeterminate="True" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="0,0,0,-13"/>
+      </Grid>
+     </Grid>
+    </Border>
+    <Border Grid.Row="1" x:Name="VpnBar" Style="{StaticResource Sheet}" Margin="0,11,0,0" Padding="15,9,12,9">
+     <Grid>
+      <Grid.ColumnDefinitions>
+       <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="1.18*"/><ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,13,0">
+       <TextBlock Style="{StaticResource Icon}" Text="&#xE83D;" Foreground="#087F73" FontSize="17"/>
+       <TextBlock Text="VPN 建议" FontWeight="SemiBold" FontSize="14"/>
+      </StackPanel>
+      <ComboBox x:Name="UsageBox" Grid.Column="1" Width="197" Height="32" VerticalContentAlignment="Center" Padding="8,4" FontSize="12"
+                AutomationProperties.Name="Codex 实际使用情况" ToolTip="按当前使用情况给出建议，不会修改 VPN" SelectionChanged="UsageChanged">
+       <ComboBoxItem Content="选择实际使用情况"/>
+       <ComboBoxItem Content="Codex 能正常收发"/>
+       <ComboBoxItem Content="只有网页能用，Codex 重连"/>
+       <ComboBoxItem Content="已试全局，仍只有网页能用"/>
+       <ComboBoxItem Content="网页和 Codex 都不通"/>
+      </ComboBox>
+      <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="19,0,4,0">
+       <TextBlock Text="全局代理" Foreground="#627989" FontSize="11.5"/>
+       <TextBlock x:Name="GlobalAdvice" FontSize="13" Foreground="#12695F" FontWeight="SemiBold" Margin="0,2,0,0"/>
+      </StackPanel>
+      <StackPanel Grid.Column="3" VerticalAlignment="Center" Margin="8,0,4,0">
+       <TextBlock Text="虚拟网卡（TUN）" Foreground="#627989" FontSize="11.5"/>
+       <TextBlock x:Name="TunAdvice" FontSize="13" Foreground="#12695F" FontWeight="SemiBold" Margin="0,2,0,0"/>
+      </StackPanel>
+      <Button Grid.Column="4" x:Name="VpnBtn" Style="{StaticResource Plain}" Click="VpnClick" Padding="8,6" Foreground="#00796D" Content="查看建议  →"/>
+     </Grid>
+    </Border>
+    <Grid Grid.Row="2" Margin="0,11,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.97*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource Sheet}" Padding="17,13,17,10">
+      <StackPanel>
+       <DockPanel Margin="3,1,3,10">
+        <TextBlock Text="检测项目" Style="{StaticResource H2}"/>
+        <TextBlock x:Name="When" Text="8 项检查" Foreground="#657D8F" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12"/>
+       </DockPanel>
+       <StackPanel x:Name="Rows"/>
+      </StackPanel>
+     </Border>
+     <Grid Grid.Column="2">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="14"/><RowDefinition/></Grid.RowDefinitions>
+      <Border Style="{StaticResource Sheet}" Padding="16,14,16,12">
+       <StackPanel>
+        <TextBlock Style="{StaticResource H2}" Text="按报错排查" Margin="3,0,0,10"/>
+        <StackPanel x:Name="QuickRows"/>
+        <Button x:Name="PasteBtn" Style="{StaticResource Plain}" Click="PasteClick" Padding="7,7" Foreground="#00796D" HorizontalAlignment="Left" Content="粘贴其他报错 →"/>
+       </StackPanel>
+      </Border>
+      <Border Grid.Row="2" Style="{StaticResource Sheet}" Padding="16,13,16,12">
+       <StackPanel>
+        <TextBlock Style="{StaticResource H2}" Text="常用工具" Margin="3,0,0,11"/>
+        <UniformGrid Columns="2" Rows="2" x:Name="Shortcuts"/>
+       </StackPanel>
+      </Border>
+     </Grid>
+    </Grid>
+   </Grid>
+  </ScrollViewer>
+  <Grid Grid.Row="2" Margin="28,7,26,12">
+   <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE72E;" Foreground="#66828B" FontSize="13"/>
+    <TextBlock Foreground="#607586" FontSize="11.5" Text="本地分析 · 检测会连接官方服务，不上传配置文件或聊天记录"/>
+   </StackPanel>
+   <TextBlock HorizontalAlignment="Right" Foreground="#607586" FontSize="11.5" Text="AYai 出品   /   非 OpenAI 官方工具"/>
+  </Grid>
+ </Grid>
+</Window>

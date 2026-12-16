@@ -1,0 +1,9 @@
+**/obj/
+**/bin/
+out/
+*.user
+.vs/
+*.log
+*.bak
+*.tmp
+*.dat

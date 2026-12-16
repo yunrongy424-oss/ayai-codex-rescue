@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYai Codex 急救箱 v0.2.0 — 免费开源 OpenAI Codex 桌面端故障检测与一键修复工具</title>
+  <meta name="description" content="免费开源的 Windows x64 本地工具（MIT 协议）：一键检测 OpenAI Codex 桌面端一直在重新连接、账户身份验证不可用、模型已满载、本地配置与网络端口异常，智能匹配端口并支持一键还原。" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://yunrongy424-oss.github.io/ayai-codex-rescue/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AYai Codex 急救箱 (AYai Codex Rescue)",
+    "softwareVersion": "0.2.0",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "downloadUrl": "https://aiytw.com/downloads/AYai-Codex-Rescue-v0.2.0-win-x64.zip",
+    "url": "https://yunrongy424-oss.github.io/ayai-codex-rescue/",
+    "author": { "@type": "Organization", "name": "AYai", "url": "https://aiytw.com/" }
+  }
+  </script>
+  <style>
+    :root{--bg:#f4faf7;--card:#ffffff;--ink:#13241d;--sub:#4b6359;--line:#d4e7dd;--brand:#0b7a5c;--brand-dark:#085d46;--soft:#e7f5ee}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+    .nav-links{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px}
+    .nav-links a{color:var(--brand);text-decoration:none;font-weight:600}
+    .nav-links a:hover{text-decoration:underline}
+    main{padding:32px 0 60px;display:grid;gap:22px}
+    .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+    .badge{display:inline-block;width:fit-content;font-size:12px;font-weight:700;color:var(--brand);background:var(--soft);padding:3px 11px;border-radius:999px}
+    h1{margin:0;font-size:28px;line-height:1.3}
+    .lead{margin:0;color:var(--sub);font-size:15px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:11px;font-size:14px;font-weight:700;text-decoration:none}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-primary:hover{background:var(--brand-dark)}
+    .btn-secondary{background:var(--soft);color:var(--brand);border:1px solid var(--line)}
+    .sha{font-family:Consolas,Menlo,monospace;font-size:12px;background:#f8fbf9;border:1px solid var(--line);padding:10px 12px;border-radius:10px;word-break:break-all;color:var(--sub)}
+    .shots{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+    .card h2{margin:0 0 10px;font-size:18px;color:var(--brand-dark)}
+    .card img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .item{background:#f9fcfa;border:1px solid var(--line);border-radius:12px;padding:16px}
+    .item h3{margin:0 0 6px;font-size:15px}
+    .item p{margin:0;font-size:13.5px;color:var(--sub)}
+    ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+    li{margin:5px 0}
+    a{color:var(--brand)}
+    footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:12.5px;color:var(--sub);text-align:center}
+    @media(max-width:720px){.shots{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://yunrongy424-oss.github.io/ayai-codex-rescue/">AYai Codex 急救箱 v0.2.0</a>
+      <nav class="nav-links">
+        <a href="https://aiytw.com/downloads/AYai-Codex-Rescue-v0.2.0-win-x64.zip">官网直链下载</a>
+        <a href="https://aiytw.com/faq">常见问题</a>
+        <a href="https://aiytw.com/guide/ayai-codex-rescue-yijian-paicha-gongju">图文指南</a>
+        <a href="https://aiytw.com/">阿杨ai源头</a>
+        <a href="https://github.com/yunrongy424-oss/ayai-codex-rescue">GitHub 源码</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">MIT 开源 · Windows x64 免安装 · v0.2.0 公开内测版</span>
+      <h1>AYai Codex 急救箱（AYai Codex Rescue）</h1>
+      <p class="lead">专为 OpenAI Codex Windows 桌面端打造的本地排查与辅助修复工具：把安装位置、本地登录服务、网络端口、配置文件、模型额度与平台容量分开核验。不重置聊天，不代登录，不上传本地配置或对话记录，全部修改确认后执行并支持一键回滚。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://aiytw.com/downloads/AYai-Codex-Rescue-v0.2.0-win-x64.zip">官网国内直链下载（60.8 MB .zip）</a>
+        <a class="btn btn-secondary" href="https://github.com/yunrongy424-oss/ayai-codex-rescue/releases/tag/v0.2.0">GitHub Releases 下载</a>
+        <a class="btn btn-secondary" href="https://aiytw.com/guide/ayai-codex-rescue-yijian-paicha-gongju">查看完整使用指南</a>
+      </div>
+      <div class="sha">SHA-256 (AYai-Codex-Rescue-v0.2.0-win-x64.zip): 2f4155b26fee659c47203cea97662479d7a53fc4213ae79cd87614d5260bfbba · EXE 未做代码签名，请先核验来源与哈希，无需关闭系统安全防护。</div>
+    </section>
+
+    <section class="shots">
+      <div class="card">
+        <h2>主界面：8 项分层检测 + 按报错排查</h2>
+        <img src="preview.png" alt="AYai Codex 急救箱主界面截图" loading="lazy" />
+      </div>
+      <div class="card">
+        <h2>智能修复方案：先预览核对，确认后才写入</h2>
+        <img src="demo-proxy.png" alt="AYai Codex 急救箱智能修复方案演示截图" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三大核心模块与排查边界</h2>
+      <div class="grid">
+        <div class="item">
+          <h3>1. 端口匹配与双站预检</h3>
+          <p>读取 Windows 手动代理、环境代理与本机客户端监听端口（最多 6 个候选），对官方聊天与登录端点做双站 HTTPS 预检，仅在用户确认后写入当前用户代理并支持回滚。</p>
+        </div>
+        <div class="item">
+          <h3>2. Codex 文件与配置隔离</h3>
+          <p>核查微软商店包、主程序、app-server 及 config.toml 顶层配置错误或自定义入口；精准隔离不整份重置，不删除 auth.json 或历史聊天，支持受控迁回 C 盘。</p>
+        </div>
+        <div class="item">
+          <h3>3. 按报错分类与一键恢复</h3>
+          <p>区分「一直在重新连接」「账户身份验证不可用」「Selected model is at capacity（临时满载）」；首次写入前生成 DPAPI 加密还原点，可用界面「恢复原始设置」或 Rollback.cmd 撤销。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>配套文档、GPT 订阅与排障资源</h2>
+      <ul>
+        <li><a href="https://aiytw.com/">阿杨ai源头官网：ChatGPT Plus / Pro 菲区、埃区、智利区自助代充与实时价格</a></li>
+        <li><a href="https://aiytw.com/faq">阿杨ai源头常见问题（含 AYai Codex 急救箱本站直链下载）</a></li>
+        <li><a href="https://aiytw.com/guide/ayai-codex-rescue-yijian-paicha-gongju">AYai Codex 急救箱（v0.2.0）完整使用教程与高频报错排查</a></li>
+        <li><a href="https://aiytw.com/guide/gpt-daichong-2026-zizhu-kami-bikeng-zhinan">GPT代充与 ChatGPT代充 2026 选购与防坑总指南</a></li>
+        <li><a href="https://aiytw.com/guide/gpt-6-3-astra-tibo-dongtai-yuce-yu-dingyue-zhunbei">GPT-6.3 Astra 正式发布亮点解析：Work/Codex 3 倍内含用量与 Persistent Mode</a></li>
+        <li><a href="https://aiytw.com/guide/codex-huanyuan-guanfang-qingli-zhongzhuan">Codex 显示 DeepSeek 或中转站残留？一键还原官方配置教程</a></li>
+        <li><a href="https://yunrongy424-oss.github.io/codex-clean/">配套开源工具 codex-clean（清理中转站注入、还原官方 Codex CLI / 桌面端）</a></li>
+        <li><a href="https://yunrongy424-oss.github.io/chatgpt-plus-china-guide/">2026 ChatGPT Plus / Pro 中文实操与排障文档总库（GitHub Pages）</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      MIT License · 独立开源项目，与 OpenAI、Microsoft 无隶属关系 · <a href="https://github.com/yunrongy424-oss/ayai-codex-rescue">GitHub 仓库</a> · <a href="https://aiytw.com/guide">AYai 教程中心</a>
+    </div>
+  </footer>
+</body>
+</html>
