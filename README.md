@@ -10,6 +10,7 @@
 > - **国内高速直链（阿杨ai源头官网本站下载）**：[AYai-Codex-Rescue-v0.2.0-win-x64.zip（60.8 MB）](https://aiytw.com/downloads/AYai-Codex-Rescue-v0.2.0-win-x64.zip) · [官网常见问题入口](https://aiytw.com/faq) · [完整图文排查指南](https://aiytw.com/guide/ayai-codex-rescue-yijian-paicha-gongju)
 > - **GitHub Releases 下载**：[v0.2.0 发布页](https://github.com/yunrongy424-oss/ayai-codex-rescue/releases/tag/v0.2.0) · **在线项目主页**：[yunrongy424-oss.github.io/ayai-codex-rescue](https://yunrongy424-oss.github.io/ayai-codex-rescue/)
 > - **SHA-256（`AYai-Codex-Rescue-v0.2.0-win-x64.zip`）**：`2f4155b26fee659c47203cea97662479d7a53fc4213ae79cd87614d5260bfbba`
+> - **2026-12-23 适配说明**：兼容 2026 年 12 月下旬最新版 ChatGPT Windows 桌面端（含 OpenAI Skydive 实时控屏与 GPT-6.3 Astra Codex 吞吐 +30% 更新）；延伸参考：[OpenAI Skydive 双端上手指南](https://aiytw.com/guide/openai-skydive-mac-windows-shangshou-yu-zhifubao-dingyue-zhinan) · [ChatGPT 四区（含原生美区）实时对比](https://aiytw.com/guide/chatgpt-meiqu-daichong-yu-feiqu-aiqu-zhili-duibi)
 > - **说明**：当前为公开内测版，EXE 尚未进行代码数字签名，请先核验来源及 SHA-256，无需关闭系统安全防护；不宣传百分百修复，所有修改均在确认后执行并支持回滚。
 
 ![主界面](docs/preview.png)
